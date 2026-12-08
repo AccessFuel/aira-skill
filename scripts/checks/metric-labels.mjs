@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 function section(markdown, heading) {
-  const lines = markdown.split("\n");
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const start = lines.findIndex((line) => line === `## ${heading}`);
   if (start === -1) return null;
   let end = lines.findIndex((line, index) => index > start && line.startsWith("## "));
@@ -20,7 +20,8 @@ function definesBoth(text) {
 }
 
 function promptFences(prompts) {
-  return [...prompts.matchAll(/```text\n([\s\S]*?)```/g)].map((match) => match[1]);
+  const text = prompts.replace(/\r\n/g, "\n");
+  return [...text.matchAll(/```text[ \t]*\n([\s\S]*?)```/g)].map((match) => match[1]);
 }
 
 // Locks 10e959e. fa96851 used the bare label AOV in the persona handoff and
@@ -67,9 +68,20 @@ Give it traits grounded in that audience's actual top products, AOV and purchase
 
 function assertDetectorStillSeesTheOldBug() {
   const errors = checkMetricLabels(brokenAtFa96851);
-  if (errors.length < 3) {
+  const defined = {
+    skill:
+      "Average order value is revenue divided by orders. Average lifetime spend is revenue divided by customers. Never substitute or relabel one as the other.",
+    consoleMap:
+      "## Personas\n\nAverage order value is revenue/orders. Average lifetime spend is revenue/customers. Keep both labels explicit.\n",
+  };
+  const crlfFence = checkMetricLabels({
+    ...defined,
+    prompts: "```text \r\nGround the portrait in AOV and purchase timing.\r\n```\n",
+  });
+  const seesCrlf = crlfFence.some((error) => error.includes("bare label AOV"));
+  if (errors.length < 3 || !seesCrlf) {
     console.error(
-      "metric-check-blind: detector no longer flags the fa96851 AOV wording in the skill, the persona map, and the handoff prompt.",
+      "metric-check-blind: detector no longer flags the fa96851 AOV wording, including a bare AOV inside a fence with trailing space or CRLF.",
     );
     return false;
   }
