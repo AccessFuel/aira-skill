@@ -8,6 +8,11 @@ const checks = readdirSync(checksDir)
   .filter((name) => name.endsWith(".mjs"))
   .sort();
 
+if (checks.length === 0) {
+  console.error("skill-checks-empty: scripts/checks has no .mjs checks, so nothing ran.");
+  process.exit(1);
+}
+
 let failed = false;
 for (const name of checks) {
   const result = spawnSync(
