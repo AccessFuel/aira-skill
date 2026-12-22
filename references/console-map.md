@@ -15,7 +15,8 @@ section relevant to the request and use the console's own names.
 | Playbooks | `/playbooks` | Saved prompt templates. |
 | Skills | `/skills` | Uploaded skill packs. |
 | Agents | `/agents` | Built-in department agents plus custom agents. |
-| Insights | `/insights` | Insights and recommendations (Aira Plus, owners/admins). |
+| Business review | `/insights` | Findings and recommended actions (Aira Plus, owners/admins). |
+| Plugins | `/plugins` | Connected tools AIRA can act in. In the sidebar below AIRA. |
 | Library | `/library` | Documents and saved artifacts. |
 | Docs | `https://app.accessfuel.com/docs/...` | Requires sign-in. |
 
@@ -88,7 +89,7 @@ Source: `/docs/changelog`, entries 0.19.18 and 0.19.26.
 - Docs examples: "Create a three-post launch campaign for LinkedIn and
   Instagram next week." / "Update the summer campaign for email and show me
   the drafts to review."
-- An accepted Insights recommendation can be turned into a campaign.
+- An approved Business review recommendation can be turned into a campaign.
 
 ## Brand DNA
 
@@ -111,8 +112,8 @@ Docs: `/docs/aira`, `/docs/aira/first-conversation`, `/docs/aira/tips`
   (`agent=planner`) for reviewable multi-step plans and diagnoses.
   Other department and custom agents are available through the workspace picker.
 - Toolbar toggles: Web search, Data access (on by default), model picker.
-- Input triggers: `/` runs a playbook; `@` mentions a file, persona, skill or
-  agent. Mention once per chat; it stays loaded.
+- Input triggers: `/` runs a playbook; `@` mentions a file, persona, skill,
+  agent or plugin. Mention once per chat; it stays loaded.
 - Good prompts are specific about data, time window, goal and output shape.
   Docs example: "I am planning a retention campaign and need to identify
   at-risk customers who have not purchased in 60 days but had high order
@@ -143,21 +144,29 @@ Docs: `/docs/aira/skills`
   in every workspace; custom skills are workspace-scoped and can be disabled.
 - Activate in chat with `@skill-name`; attach to a playbook to auto-load.
 
-## Connected apps
+## Plugins
 
-Docs: `/docs/account/connected-apps`
+Docs: `/docs/account/plugins`
 
-- Settings → Connected Apps. Organization apps are connected once by an admin
-  for the whole team; Personal apps are connected by each member. Admins choose
-  which tools AIRA may use per app. If an app the user needs is not connected,
-  point them to Settings → Connected Apps or ask an admin.
+- Plugins in the sidebar. The Team tab shows available plugins and whether each
+  is connected. Owners and admins also get a Manage tab: available or hidden,
+  Organization or Personal, and which tools AIRA may use per plugin.
+- Organization plugins are connected once by an admin for the whole team;
+  Personal plugins are connected by each member.
+- In chat: `@` → Plugins → pick a connected plugin. Sending the message turns it
+  on for the whole chat; turn it off from `+` → Plugins.
+- Connecting a plugin and turning one on or off in a chat are the user's steps,
+  never this skill's: a plugin can let AIRA act outside AccessFuel. Tell the user
+  where to do it. If it is not connected, point them to Plugins or ask them to
+  contact a workspace admin.
 
-## Insights and recommendations
+## Business review (insights and recommendations)
 
 Docs: `/docs/analytics/insights`
 
-- Scheduled or manual sweeps produce a short list of insights and prioritized
-  recommendations (Aira Plus, visible to owners and admins). Each
-  recommendation can be accepted, adjusted or dismissed; an accepted one can
-  become a campaign (see `/docs/changelog`, entry 0.19.18). Sweeps cost roughly
-  500 to 1500 credits; use the current displayed estimate when discussing cost.
+- Manual, weekly or monthly reviews produce a short list of findings and
+  prioritized recommended actions (Aira Plus, visible to owners and admins).
+  Each recommendation offers Approve, Adjust or Decline; those decisions are the
+  user's, never this skill's. An approved one can become a campaign (see
+  `/docs/changelog`, entry 0.19.18). Reviews cost roughly 500 to 1500 credits;
+  use the current displayed range when discussing cost.
