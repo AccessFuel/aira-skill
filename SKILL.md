@@ -91,7 +91,8 @@ https://app.accessfuel.com/console/<workspaceSlug>/aira?agent=<agent>&prompt=<en
 ```
 
 - Use `general` for analytics, audiences and personas; `marketing` for campaign
-  drafts; `planner` for Workflow plans and diagnoses (`workflow` is not a URL value).
+  drafts. Multi-step plans and diagnoses also go to `general`. For repeating
+  work, open the Routines page: `/console/<workspaceSlug>/aira/routines`.
 - Follow [hand-off prompts](references/prompts.md), including its mandatory
   scope prefix. Use business criteria and necessary object references only.
 - Encode the workspace slug as a path component and the message as one query

@@ -108,9 +108,12 @@ Docs: `/docs/brand-media/brand-dna`
 Docs: `/docs/aira`, `/docs/aira/first-conversation`, `/docs/aira/tips`
 
 - For this skill, use **AIRA** (`agent=general`) for lookups and most work,
-  **Marketing** (`agent=marketing`) for campaign drafts, and **Workflow**
-  (`agent=planner`) for reviewable multi-step plans and diagnoses.
+  multi-step plans and diagnoses included, and **Marketing**
+  (`agent=marketing`) for campaign drafts.
   Other department and custom agents are available through the workspace picker.
+- **Routines** (`/console/<workspaceSlug>/aira/routines`, docs:
+  `/docs/aira/routines`) run a saved AIRA request on a schedule. They replace
+  new workflows.
 - Toolbar toggles: Web search, Data access (on by default), model picker.
 - Input triggers: `/` runs a playbook; `@` mentions a file, persona, skill,
   agent or plugin. Mention once per chat; it stays loaded.

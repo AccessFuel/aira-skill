@@ -10,7 +10,9 @@ https://app.accessfuel.com/console/<workspaceSlug>/aira?agent=<agent>&prompt=<en
 ```
 
 `agent=general` for analytics, audiences and personas; `agent=marketing` for
-campaign drafts; `agent=planner` for Workflow plans and diagnoses.
+campaign drafts. Multi-step plans and diagnoses also go to `agent=general`.
+For work that repeats on a schedule, open
+`/console/<workspaceSlug>/aira/routines` instead of handing off a prompt.
 
 ## Required prefix for every request
 
